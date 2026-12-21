@@ -2,13 +2,13 @@
 
 Application professionnelle destinée à aider les techniciens et bureaux d'études à préparer, calculer et documenter le pré-dimensionnement de réseaux d'adduction et de distribution d'eau.
 
-> **Périmètre confirmé du MVP :** réseaux ramifiés. Les choix de calcul et de plateforme encore ouverts restent identifiés comme propositions ou décisions à prendre.
+> **Périmètre confirmé du MVP :** réseaux ramifiés. **Méthode confirmée pour les pertes linéaires :** Darcy-Weisbach. Les choix de plateforme et les critères réglementaires restent ouverts.
 
 ## Objectifs du produit
 
 - Décrire un réseau ramifié sous forme de nœuds et de tronçons.
 - Saisir les besoins en eau, les altitudes et les caractéristiques des conduites.
-- Calculer les débits, vitesses, pressions et pertes de charge après validation des hypothèses de calcul.
+- Calculer les débits, vitesses, pressions et pertes de charge après validation des hypothèses applicables.
 - Identifier les tronçons ou nœuds qui ne satisfont pas les critères configurés.
 - Produire des rapports traçables présentant les hypothèses, données d'entrée, méthodes et résultats.
 
@@ -18,7 +18,8 @@ Application professionnelle destinée à aider les techniciens et bureaux d'étu
 - [Règles métier et calculs](docs/02-regles-metier-et-calculs.md)
 - [Proposition d'architecture](docs/03-proposition-architecture.md)
 - [Plan de vérification](docs/04-plan-de-verification.md)
-- [ADR-001 : réseau ramifié pour le MVP](docs/decisions/ADR-001-reseau-ramifie-mvp.md)
+- [ADR-001 : réseau ramifié](docs/decisions/ADR-001-reseau-ramifie-mvp.md)
+- [ADR-002 : Darcy-Weisbach](docs/decisions/ADR-002-darcy-weisbach.md)
 
 ## Gouvernance
 
@@ -26,10 +27,12 @@ Le travail suit [Project Architecture Governance](https://github.com/Sangwa1304/
 
 ## État actuel
 
-- [x] Dépôt initialisé et documentation centralisée.
 - [x] Périmètre topologique ramifié confirmé.
-- [ ] Méthode de pertes de charge et hypothèses hydrauliques confirmées.
-- [ ] Plateforme applicative et persistance approuvées.
-- [ ] Moteur de calcul implémenté et testé.
-- [ ] Interface utilisateur implémentée.
-- [ ] Validation métier et préparation à la commercialisation.
+- [x] Darcy-Weisbach confirmé pour les pertes linéaires.
+- [x] Première bibliothèque C# de calcul hydraulique ajoutée.
+- [x] Tests unitaires écrits pour les cas fondamentaux et limites.
+- [ ] Compilation et exécution des tests.
+- [ ] Modèle complet de réseau ramifié et calcul des débits aval.
+- [ ] Pressions nodales, pertes singulières et dimensionnement automatique.
+- [ ] Plateforme applicative, persistance et interface approuvées.
+- [ ] Validation métier et réglementaire.
