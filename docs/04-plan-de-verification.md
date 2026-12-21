@@ -1,6 +1,6 @@
 # 4. Plan de vérification
 
-**Statut :** plan de vérification, partiellement matérialisé par les premiers tests du moteur. Les tests ne sont considérés comme réussis qu'après exécution effective.
+**Statut :** plan de vérification, partiellement matérialisé par les tests du moteur de conduite et du validateur topologique. Les tests ne sont considérés comme réussis qu'après exécution effective.
 
 ## 4.1 Vérification scientifique
 
@@ -24,6 +24,20 @@ Cas minimaux :
 - Tests de propriétés : Q = vA, conservation de masse et cohérence dimensionnelle.
 - Tests de non-régression sur chaque cas de référence.
 - Tests d'intégration de la persistance et des exports lorsque ces composants seront approuvés.
+
+### 4.2.1 Couverture topologique ajoutée
+
+Le projet de tests contient des cas pour :
+- un réseau à un tronçon et un arbre ramifié valides ;
+- la détection d'un cycle ;
+- un nœud isolé et plusieurs composantes connexes ;
+- une extrémité de tronçon inconnue ;
+- les identifiants de nœuds et de tronçons dupliqués ;
+- des tronçons parallèles et un tronçon auto-référencé ;
+- un réseau vide ;
+- une altitude non finie.
+
+Ces cas sont écrits mais leur réussite reste conditionnée à l'exécution effective avec le SDK .NET 10.
 
 ## 4.3 Vérification de l'application
 
