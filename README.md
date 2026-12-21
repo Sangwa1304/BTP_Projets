@@ -25,6 +25,14 @@ Application professionnelle destinée à aider les techniciens et bureaux d'étu
 
 Le travail suit [Project Architecture Governance](https://github.com/Sangwa1304/Workspace_IA_Supervisor/blob/main/skills/project-architecture-governance/SKILL.md). Une proposition n'est pas une décision approuvée. Les exigences réglementaires locales, coefficients de dimensionnement et critères d'acceptation doivent être confirmés avant toute utilisation professionnelle des résultats.
 
+## Exécuter les tests du moteur
+
+Avec le SDK .NET 10 installé :
+
+```bash
+dotnet test tests/BTP.Projets.Calculation.Tests/BTP.Projets.Calculation.Tests.csproj
+```
+
 ## État actuel
 
 - [x] Périmètre topologique ramifié confirmé.
