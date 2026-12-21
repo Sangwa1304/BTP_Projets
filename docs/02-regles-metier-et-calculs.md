@@ -1,6 +1,6 @@
 # 2. Règles métier et base de calcul
 
-**Statut :** base scientifique initiale. Les critères de dimensionnement et méthodes applicables au produit restent à confirmer.
+**Statut :** base scientifique initiale. Darcy-Weisbach est confirmé pour les pertes linéaires du MVP ; les critères réglementaires de dimensionnement restent à confirmer.
 
 ## 2.1 Grandeurs et unités SI
 
@@ -19,79 +19,117 @@
 | Viscosité cinématique | ν | m²/s |
 | Rugosité absolue | ε | m |
 
-L'interface pourra accepter des unités usuelles (par exemple mm, m³/h, bar), mais les calculs du noyau devront utiliser une convention SI cohérente et tester toutes les conversions.
+L'interface pourra accepter des unités usuelles (par exemple mm, m³/h, bar), mais les calculs du noyau utilisent une convention SI cohérente. Les conversions d'interface seront testées lorsqu'elles seront implémentées.
 
 ## 2.2 Relations fondamentales
 
 Section circulaire :
-A = π D² / 4
+
+\[
+A = \frac{\pi D^2}{4}
+\]
 
 Débit volumique :
+
+\[
 Q = v A
+\]
 
 Vitesse moyenne :
-v = Q / A
+
+\[
+v = \frac{Q}{A}
+\]
 
 Équation de continuité pour un écoulement incompressible :
-ΣQ entrant - ΣQ sortant = 0, en tenant compte des demandes ou apports au nœud selon une convention de signe documentée.
+
+\[
+\sum Q_{entrant} - \sum Q_{sortant}=0
+\]
+
+La convention de signe et les demandes ou apports aux nœuds devront être documentés dans le modèle de réseau.
 
 Nombre de Reynolds :
-Re = ρ v D / μ = v D / ν
+
+\[
+Re = \frac{\rho v D}{\mu}
+\]
 
 Pression hydrostatique relative :
-p = ρ g h
+
+\[
+p = \rho g h
+\]
 
 Charge de pression :
-p / (ρ g)
+
+\[
+\frac{p}{\rho g}
+\]
 
 ## 2.3 Énergie et pertes de charge
 
 Équation d'énergie entre deux sections, sous forme de charge :
-z₁ + p₁/(ρg) + α₁v₁²/(2g) + H_p
-= z₂ + p₂/(ρg) + α₂v₂²/(2g) + H_t + h_L
 
-où H_p représente la charge ajoutée par une pompe, H_t la charge retirée par une turbine si applicable et h_L les pertes de charge totales. Les conventions de signe et coefficients cinétiques devront être définis dans le moteur.
+\[
+z_1 + \frac{p_1}{\rho g} + \alpha_1\frac{v_1^2}{2g} + H_p
+= z_2 + \frac{p_2}{\rho g} + \alpha_2\frac{v_2^2}{2g} + H_t + h_L
+\]
 
-Perte linéaire de Darcy-Weisbach :
-h_f = f (L/D) (v²/(2g))
+où \(H_p\) représente la charge ajoutée par une pompe, \(H_t\) la charge retirée par une turbine si applicable et \(h_L\) les pertes de charge totales.
 
-Perte singulière :
-h_s = K (v²/(2g))
+### 2.3.1 Perte linéaire Darcy-Weisbach — méthode confirmée
 
-La détermination du facteur de frottement f dépend du régime et de la rugosité relative ε/D. Le domaine laminaire utilise f = 64/Re pour un écoulement pleinement développé dans une conduite circulaire. En régime turbulent, la corrélation retenue doit être choisie, documentée et vérifiée contre des cas de référence.
+\[
+h_f = f \frac{L}{D}\frac{v^2}{2g}
+\]
 
-## 2.4 Méthodes de dimensionnement à arbitrer
+Le facteur de frottement de Darcy \(f\) dépend du régime d'écoulement et de la rugosité relative \(\varepsilon/D\).
 
-- **Darcy-Weisbach :** méthode fondée sur le facteur de frottement et le nombre de Reynolds, applicable à un large domaine si le facteur est correctement déterminé.
-- **Hazen-Williams :** relation empirique couramment utilisée pour l'eau dans des conditions définies. Elle exige une convention d'unités et un coefficient C explicitement documentés.
+- Régime laminaire : \(f=64/Re\), pour un écoulement pleinement développé dans une conduite circulaire.
+- Régime turbulent : l'implémentation initiale résout l'équation de Colebrook-White :
 
-Aucune méthode ne sera présentée comme norme universelle. Le choix par défaut, les unités, les domaines de validité et les coefficients devront être approuvés avant implémentation métier.
+\[
+\frac{1}{\sqrt f}=-2\log_{10}\left(\frac{\varepsilon}{3.7D}+\frac{2.51}{Re\sqrt f}\right)
+\]
+
+La résolution numérique par dichotomie est utilisée pour obtenir une solution déterministe dans le domaine turbulent traité.
+
+- Régime de transition : la première implémentation refuse les valeurs \(2300 \le Re \le 4000\), au lieu d'extrapoler une corrélation non approuvée.
+- Débit nul : la perte linéaire est nulle ; le facteur de frottement est retourné à zéro par convention car il n'est pas requis dans ce cas.
+
+Les seuils de régime ci-dessus sont des limites explicites de l'implémentation initiale et devront être comparés aux références techniques retenues avant validation métier.
+
+### 2.3.2 Pertes non incluses dans la première tranche
+
+La perte singulière :
+
+\[
+h_s=K\frac{v^2}{2g}
+\]
+
+est documentée comme relation de base, mais les accessoires, coefficients K, pompes et turbines ne sont pas calculés par le premier composant livré ici.
+
+## 2.4 Autres méthodes
+
+Hazen-Williams n'est pas retenue pour le calcul du MVP. Son ajout ultérieur nécessitera une décision distincte, avec unités, coefficient C et domaine de validité documentés.
 
 ## 2.5 Types de réseau à distinguer
 
 - **Conduite simple / réseau ramifié :** calcul de débit par tronçon à partir des demandes en aval et calcul de charge le long du parcours.
-- **Réseau maillé :** nécessite une résolution itérative cohérente des équations de conservation aux nœuds et des pertes de charge dans les boucles.
-
-Le premier périmètre devra être choisi explicitement. Un calcul de conduite simple ne doit pas être présenté comme une résolution de réseau maillé.
+- **Réseau maillé :** nécessite une résolution itérative cohérente des équations de conservation aux nœuds et des pertes de charge dans les boucles. Exclu du MVP (ADR-001).
 
 ## 2.6 Contrôles de validité minimaux
 
 - Diamètre intérieur strictement positif.
-- Longueur non négative, et strictement positive si le modèle de tronçon l'exige.
+- Longueur strictement positive pour le calcul d'une conduite.
+- Rugosité absolue positive ou nulle et inférieure au diamètre intérieur.
 - Masse volumique, viscosité et gravité strictement positives.
-- Débits, pressions et altitudes avec unités explicites.
+- Débit volumique positif ou nul.
 - Valeurs numériques finies (pas de NaN ni d'infini).
 - Prévention des divisions par zéro et des conversions d'unités ambiguës.
-- Refus ou avertissement explicite pour les conditions hors domaine d'une corrélation.
+- Refus explicite des nombres de Reynolds dans le domaine de transition non couvert.
 
-## 2.7 Exigences de traçabilité scientifique
+## 2.7 Traçabilité scientifique
 
-Chaque résultat de calcul devra enregistrer ou exposer :
-- les données d'entrée utilisées ;
-- les unités d'origine et les unités internes ;
-- la méthode et sa version ;
-- les constantes et coefficients utilisés ;
-- les étapes ou termes principaux du calcul ;
-- les avertissements et limites de validité.
-
-Les seuils de pression, vitesse, pertes admissibles et coefficients de sécurité ne sont pas définis ici : ils dépendent du référentiel et du contexte à approuver.
+Chaque résultat expose les données d'entrée SI, les grandeurs intermédiaires, la méthode et les limites de validité. Les seuils de pression, vitesse, pertes admissibles et coefficients de sécurité ne sont pas définis ici : ils dépendent du référentiel et du contexte à approuver.
