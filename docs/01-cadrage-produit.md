@@ -1,6 +1,6 @@
 # 1. Cadrage produit
 
-**Statut :** cadrage initial, avec périmètre topologique confirmé par le propriétaire.  
+**Statut :** cadrage initial, avec périmètre topologique et méthode de pertes linéaires confirmés par le propriétaire.  
 **Produit :** logiciel de dimensionnement des réseaux d'adduction et de distribution d'eau.  
 **Dépôt :** BTP_Projets.
 
@@ -59,9 +59,9 @@ Le choix d'une source unique et d'un écoulement permanent incompressible est un
 | Sujet | État | Pourquoi c'est important |
 |---|---|---|
 | Type de réseau initial | Confirmé : ramifié | Limite le périmètre de résolution |
+| Méthode des pertes linéaires | Confirmé : Darcy-Weisbach | Fixe la relation de calcul des pertes distribuées |
 | Source unique | À confirmer | Définit les règles topologiques |
 | Régime permanent et fluide incompressible | Hypothèse proposée | Définit les équations du moteur |
-| Méthode de pertes de charge | À confirmer | Darcy-Weisbach ou Hazen-Williams |
 | Zone réglementaire cible | À confirmer | Les règles et pressions minimales varient |
 | Critères de vitesse et pression | À confirmer | Ils ne doivent pas être inventés |
 | Application web ou desktop | À confirmer | Impacte l'architecture et le déploiement |
