@@ -1,6 +1,6 @@
 # 4. Plan de vérification
 
-**Statut :** plan proposé. Aucun test logiciel n'a encore été exécuté car le code applicatif n'est pas initialisé.
+**Statut :** plan de vérification, partiellement matérialisé par les premiers tests du moteur. Les tests ne sont considérés comme réussis qu'après exécution effective.
 
 ## 4.1 Vérification scientifique
 
@@ -11,15 +11,16 @@ Cas minimaux :
 - section et vitesse dans une conduite circulaire ;
 - continuité à un nœud ;
 - nombre de Reynolds en régime laminaire et turbulent ;
-- perte de charge Darcy-Weisbach en régime laminaire ;
-- pertes singulières ;
+- facteur de frottement laminaire 64/Re ;
+- facteur turbulent par Colebrook-White ;
+- perte de charge Darcy-Weisbach ;
 - bilan de charge entre deux points ;
-- cas limites : diamètre nul, viscosité nulle, valeurs non finies et données incohérentes.
+- cas limites : débit nul, diamètre nul, viscosité nulle, rugosité invalide, valeurs non finies et données incohérentes ;
+- refus explicite du domaine de transition.
 
 ## 4.2 Tests logiciels
 
-- Tests unitaires des conversions et formules.
-- Tests de validation des entrées.
+- Tests unitaires des formules et validations du moteur.
 - Tests de propriétés : Q = vA, conservation de masse et cohérence dimensionnelle.
 - Tests de non-régression sur chaque cas de référence.
 - Tests d'intégration de la persistance et des exports lorsque ces composants seront approuvés.
