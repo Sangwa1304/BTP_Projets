@@ -1,6 +1,6 @@
 # 3. Proposition d'architecture
 
-**Statut :** proposition non approuvée. La topologie ramifiée du MVP est confirmée ; les choix de plateforme et de persistance ne le sont pas.
+**Statut :** proposition non approuvée pour la plateforme complète. La topologie ramifiée et Darcy-Weisbach sont confirmés. Une première bibliothèque de calcul isolée est implémentée.
 
 ## 3.1 Principes
 
@@ -16,14 +16,16 @@
 | Zone | Option proposée | Statut |
 |---|---|---|
 | Langage | C# | Demandé par le propriétaire |
-| Runtime | Version LTS de .NET à confirmer au démarrage | À confirmer |
+| Runtime du moteur initial | .NET 10 (net10.0) | Cible de prototype implémentée, choix global révisable |
 | Interface web | ASP.NET Core / Blazor | Proposition |
 | Interface desktop | .NET desktop | Alternative non arbitrée |
 | Persistance | PostgreSQL ou SQLite pour un prototype local | À arbitrer selon déploiement |
 | Accès aux données | EF Core si persistance relationnelle retenue | Proposition |
 | Rapports | PDF/Excel après choix des besoins | À confirmer |
-| Tests | xUnit ou NUnit | Proposition |
+| Tests | xUnit | Utilisé dans le premier projet de tests |
 | CI | GitHub Actions | Proposition |
+
+.NET 10 est une version LTS prise en charge trois ans selon la documentation Microsoft. Le ciblage de la bibliothèque sur net10.0 est un choix de démarrage pour le moteur ; il ne tranche pas le choix futur web/desktop ni la stratégie de compatibilité. [Référence Microsoft](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview).
 
 ## 3.3 Découpage logique envisagé
 
@@ -33,7 +35,7 @@
 - **Infrastructure :** persistance, export et intégrations retenues.
 - **Presentation :** interface utilisateur et visualisations.
 
-Ce découpage est conceptuel. Il ne constitue pas une autorisation d'ajouter cinq projets .NET ou des abstractions avant que le périmètre soit confirmé.
+La bibliothèque actuellement créée est limitée au calcul d'une conduite circulaire droite avec Darcy-Weisbach. Elle ne constitue pas encore un modèle complet de réseau ni une application. Ce découpage reste conceptuel et n'autorise pas à créer prématurément toutes les couches.
 
 ## 3.4 Contrats à préserver
 
@@ -42,22 +44,21 @@ Ce découpage est conceptuel. Il ne constitue pas une autorisation d'ajouter cin
 - Les résultats doivent exposer les unités.
 - Les erreurs de domaine doivent être distinguées des erreurs techniques.
 - Les méthodes de calcul doivent être sélectionnées explicitement, pas implicitement par une valeur magique.
-- Les cycles, connexions orphelines et nœuds non atteignables depuis la source doivent être détectés avant le calcul.
+- Les cycles, connexions orphelines et nœuds non atteignables depuis la source doivent être détectés avant le calcul du réseau.
 
 ## 3.5 Décisions requises avant le développement applicatif
 
 1. Application web ou desktop.
-2. Méthode de pertes de charge retenue pour le MVP.
-3. Référentiel de dimensionnement et zone géographique cible.
-4. Hypothèses de fonctionnement : source unique, régime permanent, fluide incompressible.
-5. Besoin d'un fonctionnement hors ligne.
-6. Utilisateurs, rôles et besoin de comptes.
-7. Modèle de distribution et de commercialisation.
+2. Référentiel de dimensionnement et zone géographique cible.
+3. Hypothèses de fonctionnement : source unique, régime permanent, fluide incompressible.
+4. Besoin d'un fonctionnement hors ligne.
+5. Utilisateurs, rôles et besoin de comptes.
+6. Modèle de distribution et de commercialisation.
 
 ## 3.6 Risques
 
 - Des critères métier inventés peuvent produire des recommandations dangereuses.
-- La méthode de pertes de charge et ses coefficients doivent être explicités.
+- Le régime de transition n'est pas calculé dans la première implémentation.
 - Des unités incohérentes peuvent produire des résultats plausibles mais faux.
 - Un rapport sans hypothèses ni méthode n'est pas auditable.
 - Une topologie mal validée peut conduire à des débits incorrects en aval.
