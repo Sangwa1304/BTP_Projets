@@ -119,6 +119,23 @@ Hazen-Williams n'est pas retenue pour le calcul du MVP. Son ajout ultérieur né
 - **Conduite simple / réseau ramifié :** calcul de débit par tronçon à partir des demandes en aval et calcul de charge le long du parcours.
 - **Réseau maillé :** nécessite une résolution itérative cohérente des équations de conservation aux nœuds et des pertes de charge dans les boucles. Exclu du MVP (ADR-001).
 
+### 2.5.1 Modèle topologique initial implémenté
+
+Le modèle C# initial représente les nœuds par un identifiant et une altitude en mètres. Chaque tronçon porte un identifiant, un nœud amont, un nœud aval et une géométrie de conduite SI.
+
+Le validateur topologique vérifie :
+- la présence d'au moins un nœud ;
+- l'unicité et la non-vacuité des identifiants de nœuds et de tronçons ;
+- la finitude des altitudes ;
+- l'existence des deux extrémités de chaque tronçon ;
+- l'absence de tronçon auto-référencé et de tronçons parallèles entre la même paire de nœuds ;
+- l'absence de cycle dans le graphe non orienté ;
+- l'absence de nœud isolé et la connexité de l'ensemble.
+
+La direction amont/aval est conservée dans les données, mais ce validateur ne lui attribue pas de signification hydraulique. Un réseau valide à ce stade est un graphe non orienté non vide, connexe et acyclique.
+
+Ce contrôle ne détermine ni la source, ni les demandes nodales, ni les débits, ni le régime de fonctionnement. Il ne confirme donc pas les hypothèses de source unique, d'écoulement permanent ou de fluide incompressible, qui restent à confirmer. La validité géométrique détaillée des conduites demeure contrôlée par le calculateur hydraulique au moment du calcul.
+
 ## 2.6 Contrôles de validité minimaux
 
 - Diamètre intérieur strictement positif.
